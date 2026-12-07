@@ -1,0 +1,52 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "js"
+  moduleFormat        = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model areas {
+  id           Int            @id @default(autoincrement())
+  nome         String         @db.VarChar(150)
+  descricao    String?
+  casos_de_uso casos_de_uso[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model casos_de_uso {
+  id                    Int                     @id @default(autoincrement())
+  titulo                String                  @db.VarChar(200)
+  descricao             String
+  area_id               Int
+  ferramenta_id         Int
+  tipo_informacao       String                  @db.VarChar(20)
+  status                String                  @db.VarChar(20)
+  areas                 areas                   @relation(fields: [area_id], references: [id], onUpdate: NoAction)
+  ferramentas           ferramentas             @relation(fields: [ferramenta_id], references: [id], onUpdate: NoAction)
+  revisoes_casos_de_uso revisoes_casos_de_uso[]
+
+  @@index([status], map: "idx_casos_de_uso_status")
+}
+
+model ferramentas {
+  id           Int            @id @default(autoincrement())
+  nome         String         @db.VarChar(150)
+  fornecedor   String?        @db.VarChar(150)
+  descricao    String?
+  casos_de_uso casos_de_uso[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model revisoes_casos_de_uso {
+  id             Int          @id @default(autoincrement())
+  caso_de_uso_id Int
+  data_status    DateTime     @default(now()) @db.Timestamp(6)
+  status         String       @db.VarChar(20)
+  nome_revisor   String       @db.VarChar(150)
+  comentario     String
+  casos_de_uso   casos_de_uso @relation(fields: [caso_de_uso_id], references: [id], onUpdate: NoAction)
+}
