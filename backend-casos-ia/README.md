@@ -31,6 +31,17 @@
 $ npm install
 ```
 
+## Configurar a conexão local com o PostgreSQL
+
+Na raiz do repositório, abra o Git Bash e execute os comandos abaixo se ainda precisar criar o arquivo `.env`.
+
+```bash
+cd backend-casos-ia
+cp .env.example .env
+```
+
+Abra o `.env` e substitua `USUARIO` e `SENHA` pelos valores de `POSTGRES_USER` e `POSTGRES_PASSWORD` do [Docker Compose](../docker-compose.yml). O exemplo usa o banco `registro_uso_ia`. Se você já aplicou o SQL em outro banco, ajuste também o nome do banco na URL.
+
 ## Compile and run the project
 
 ```bash
