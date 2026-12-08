@@ -1,6 +1,6 @@
 import { IsIn, IsInt, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
 
-const tiposInformacao = ['PUBLICA', 'INTERNA', 'PESSOAL', 'CONFIDENCIAL'] as const;
+export const tiposInformacao = ['PUBLICA', 'INTERNA', 'PESSOAL', 'CONFIDENCIAL'] as const;
 
 export class CreateCasoDeUsoDto {
   @IsString()
