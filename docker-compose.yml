@@ -11,6 +11,11 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
     networks:
       - casos-ia
 
@@ -28,8 +33,34 @@ services:
     networks:
       - casos-ia
     depends_on:
-      - postgres 
-   
+      - postgres
+
+  backend:
+    build: ./backend-casos-ia
+    environment:
+      DATABASE_URL: "postgresql://meuusuario:minhasenha@postgres:5432/registro_uso_ia?schema=public"
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks:
+      - casos-ia
+
+  frontend:
+    build: ./frontend-casos-ia
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - casos-ia
 
 volumes:
   pgdata:
