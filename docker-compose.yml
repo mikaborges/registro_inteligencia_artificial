@@ -19,22 +19,6 @@ services:
     networks:
       - casos-ia
 
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: pgadmin-registro-ia
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@admin.com
-      PGADMIN_DEFAULT_PASSWORD: admin123
-    ports:
-      - "5050:80"
-    volumes:
-      - pgadmin-data:/var/lib/pgadmin
-    networks:
-      - casos-ia
-    depends_on:
-      - postgres
-
   backend:
     build: ./backend-casos-ia
     environment:
@@ -64,7 +48,6 @@ services:
 
 volumes:
   pgdata:
-  pgadmin-data:
 
 networks:
   casos-ia:
