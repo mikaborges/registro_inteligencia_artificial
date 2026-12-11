@@ -154,3 +154,10 @@ Execute `npm run test:watch` na pasta do backend ou do frontend para repetir os 
 - Pedi ao Codex que implementasse as entidades de Casos de Uso e Áreas seguindo o padrão que eu havia feito em Ferramentas. Depois, revisei as implementações e adaptei trechos para deixar o código mais fácil de entender.
 - No frontend, escrevi um prompt para orientar a criação da interface, descrevendo cada tela, os elementos que ela deveria conter e como eu queria os botões, as cores e a imagem.
 - Pedi ao Codex para executar os testes unitários do backend e do frontend.
+
+## Fontes de estudo
+
+- [Aprenda Docker Compose em 15 minutos | Tutorial Docker Compose](https://www.youtube.com/watch?v=D_ha0g9yS2E)
+- [Curso Intensivo de Svelte – Aprenda SvelteJS em 1 Vídeo](https://www.youtube.com/watch?v=SVNTizLyuvo)
+- [O que é NestJS? – Alura](https://www.alura.com.br/artigos/o-que-e-nestjs)
+- [curso.dev](https://curso.dev/)
