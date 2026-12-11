@@ -153,7 +153,7 @@ Execute `npm run test:watch` na pasta do backend ou do frontend para repetir os 
 - Fiz os endpoints de Ferramentas para entender como o NestJS funciona e como usá-lo no projeto.
 - Pedi ao Codex que implementasse as entidades de Casos de Uso e Áreas seguindo o padrão que eu havia feito em Ferramentas. Depois, revisei as implementações e adaptei trechos para deixar o código mais fácil de entender.
 - No frontend, escrevi um prompt para orientar a criação da interface, descrevendo cada tela, os elementos que ela deveria conter e como eu queria os botões, as cores e a imagem.
-- Pedi ao Codex para executar os testes unitários do backend e do frontend.
+- Pedi ajuda ao Codex para executar os testes unitários do backend e do frontend e testar a cada funcionalidade do projeto que eu fiz (chamando os endpoints do backend e testando as telas do frontend). Após o codex testar tudo, fiz testes manuais.
 
 ## Fontes de estudo
 
